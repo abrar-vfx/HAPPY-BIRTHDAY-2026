@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Samiha!</title>
+    <!-- Canvas Confetti Library for the effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+            transition: all 0.5s ease;
+        }
+        h1 {
+            color: #ff477e;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            line-height: 1.4;
+        }
+        p {
+            color: #6c757d;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .btn-primary {
+            background-color: #ff477e;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #ff0a54;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 2px solid #e9ecef;
+        }
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+        }
+        .hidden {
+            display: none;
+        }
+        .gift-animation {
+            font-size: 5rem;
+            margin: 20px 0;
+            animation: bounce 1s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+        .note {
+            font-size: 1.3rem;
+            color: #ff477e;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: The Question -->
+    <div id="screen1" class="container">
+        <h1>Hey SAMIHA! Do u know what's today? 🤔</h1>
+        <p id="screen1-msg" class="hidden" style="color: #dea0a0;"></p>
+        <div class="btn-group">
+            <button class="btn-secondary" onclick="handleYes()">Yes</button>
+            <button class="btn-primary" onclick="goToScreen2()">No</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: The Birthday Reveal -->
+    <div id="screen2" class="container hidden">
+        <h1>It's ur birthday 🎇🎂</h1>
+        <p id="screen2-msg" class="hidden" style="color: #dea0a0;"></p>
+        <div class="btn-group">
+            <button class="btn-secondary" onclick="handleEnd()">Want to end</button>
+            <button class="btn-primary" onclick="goToScreen3()">Want the gift</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: The Final Surprise -->
+    <div id="screen3" class="container hidden">
+        <div class="gift-animation">🎂✨🎁⭐</div>
+        <h1 class="note">Happy birthday to u and many many returns of the day! 🎉🥳</h1>
+    </div>
+
+    <script>
+        // Screen 1 Logic
+        function handleYes() {
+            const msg = document.getElementById('screen1-msg');
+            msg.textContent = "Think again! 🧐";
+            msg.classList.remove('hidden');
+        }
+
+        function goToScreen2() {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+        }
+
+        // Screen 2 Logic
+        function handleEnd() {
+            const msg = document.getElementById('screen2-msg');
+            msg.textContent = "Why! First take ur gift 🎁";
+            msg.classList.remove('hidden');
+        }
+
+        function goToScreen3() {
+            document.getElementById('screen2').classList.add('hidden');
+            document.getElementById('screen3').classList.remove('hidden');
+            
+            // Trigger Confetti Effect
+            startConfetti();
+        }
+
+        // Confetti effect function
+        function startConfetti() {
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
+
